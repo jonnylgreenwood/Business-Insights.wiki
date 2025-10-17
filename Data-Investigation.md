@@ -2,6 +2,7 @@
 # SQL KPIs
 
 `Sample data` [calendar_events.md](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/exports/calendar_events.md)
+
 `SQL script` [Forecast-Accuracy-Analysis/SQL/05_Enrichment/kpi_event_correlations.sql](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/SQL/05_Enrichment/kpi_event_correlations.sql)
 
 ## Pearson correlation
@@ -16,6 +17,7 @@
 ## Sales Profile
 ### At product_key level
 `kpi_product_coeff.sql` (https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/SQL/05_Enrichment/kpi_product_coeff.sql)
+
 `sales_profile.md` (https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/exports/sales_profile.md)
 |    |   product_key |   obs |   avg_sales |   std_sales |   coeff_var | coeff_one_or_higher   | has_missing_sales   | has_negative_sales   |
 |----|---------------|-------|-------------|-------------|-------------|-----------------------|---------------------|----------------------|
@@ -32,6 +34,7 @@
 
 ### Summary
 `SQL script` https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/SQL/05_Enrichment/kpi_product_coeff.sql
+
 `Sample data` [data_quality_kpis.md](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/exports/data_quality_kpis.md)
 |    |   total_products |   tot_coeff_one_or_higher |   tot_missing_sales |   tot_negative_sales |   pct_high_variability |
 |----|------------------|---------------------------|---------------------|----------------------|------------------------|
