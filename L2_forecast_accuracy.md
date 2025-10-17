@@ -6,6 +6,7 @@ This page contains table summaries and column profiles.
 
 | Table | Row Count |
 |--------|------------|
+| `calendar_events` | 1,969 |
 | `data_quality_kpis` | 1 |
 | `dim_calendar` | 1,969 |
 | `dim_product` | 3,049 |
@@ -14,6 +15,29 @@ This page contains table summaries and column profiles.
 | `l2_sales` | 30,490 |
 | `l2_sales_long` | 18,939,271 |
 | `sales_profile` | 3,049 |
+
+---
+## `calendar_events`
+
+**Row count:** 1,969
+
+| Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
+|---------|-----------|---------|--------|--------|---------|-----|-----|---------|
+| `date_key` | BIGINT | 8 | 1,969 | 0 | 1,969 | 1 | 1969 | [1, 2, 3] |
+| `is_superbowl` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
+| `is_valentines` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
+| `is_presidents_day` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
+| `is_easter` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
+| `is_cinco_de_mayo` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
+| `is_orthodox_easter` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
+| `is_independence_day` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
+| `is_new_year` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [1, 0] |
+| `is_valentines_1` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
+| `is_christmas` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
+| `is_black_friday` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
+| `is_month_end` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
+| `is_month_start` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [1, 0] |
+| `is_weekend` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [1, 0] |
 
 ---
 ## `data_quality_kpis`
