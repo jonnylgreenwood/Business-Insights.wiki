@@ -1,6 +1,8 @@
 Welcome to the Forecast-Accuracy-Analysis wiki!
+**Please use the navigation on the right to explore further pages**
+[Code](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis)
 
-Database and table profiles are documented below. These pages are auto generated using python scripts
+Database and table profiles are documented below.
 
 # SQL
 # [L0_forecast_accuracy](L0_forecast_accuracy)
