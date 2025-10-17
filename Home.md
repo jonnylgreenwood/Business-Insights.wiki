@@ -73,7 +73,7 @@ Purpose: Deliver curated, analysis-ready data for reporting and forecasting.
 |kpi_cat_summary.sql||
 |kpi_event_correlations.sql|Assess sales uplift or downlift based on calendar events (eg black fiday)|
 |kpi_month_var.sql||
-|kpi_product_coeff.sql||
+|kpi_product_coeff.sql|[Statistical test: avg_sales, std_sales, coeff_var, coeff_one_or_higher, has_missing_sales, has_negative_sales](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/wiki/Data-Investigation#at-product_key-level)|
 |kpi_seasonality_strength.sql||
 |kpi_store_coverage.sql||
 |l2_calendar_events.sql|Creates a calendar events table (eg black friday)|x
