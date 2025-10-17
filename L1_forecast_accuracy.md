@@ -83,9 +83,9 @@ This page contains table summaries and column profiles.
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
-| `product_id` | VARCHAR | 255 | 18,939,271 | 0 | 3,049 | nan | nan | ['HOBBIES_1_001', 'HOBBIES_1_002', 'HOBBIES_1_003'] |
-| `store_id` | VARCHAR | 255 | 18,939,271 | 0 | 10 | nan | nan | ['CA_1', 'CA_2', 'CA_3'] |
-| `d` | VARCHAR | 255 | 18,939,271 | 0 | 1,941 | nan | nan | ['d_902', 'd_917', 'd_919'] |
-| `sales` | BIGINT | 8 | 18,939,271 | 0 | 418 | 1.0 | 763.0 | [1, 2, 3] |
+| `product_key` | BIGINT | 8 | 18,939,271 | 0 | 3,049 | 1 | 3049 | [1886, 2294, 184] |
+| `store_key` | BIGINT | 8 | 18,939,271 | 0 | 10 | 1 | 10 | [4, 5, 8] |
+| `date_key` | BIGINT | 8 | 18,939,271 | 0 | 1,941 | 1 | 1941 | [902, 917, 919] |
+| `sales` | BIGINT | 8 | 18,939,271 | 0 | 418 | 1 | 763 | [1, 2, 3] |
 
 ---
