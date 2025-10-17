@@ -40,51 +40,50 @@ Purpose: Deliver curated, analysis-ready data for reporting and forecasting.
 |010_csv_to_L0.sql|Reads csv files, used in 001 to populate database|
 
 ### [02_L1](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/02_L1)
-* 015 - Is used to generate a list of date column headers from L0.sales_train_evaluation
-* 012 - Copies from L0 to L1
-* 016 - L1 tables are loaded and ROW_NUMBER() is used to create keys. These keys are then propagated as foreign keys to other tables
-* 017 - Removes columns so only keys are used
-
 | File | Description |
 | --- | --- |
-|012_L1_hierarchies.sql||
-|015_L1_sales_columns_helper.sql||
-|016_L1_keys.sql||
-|017_L1_remove_after_keys.sql||
+|012_L1_hierarchies.sql|Copies from L0 to L1|
+|015_L1_sales_columns_helper.sql|Is used to generate a list of date column headers from L0.sales_train_evaluation|
+|016_L1_keys.sql|L1 tables are loaded and ROW_NUMBER() is used to create keys. These keys are then propagated as foreign keys to other tables|
+|017_L1_remove_after_keys.sql|Removes non-key columns with a key pair|
 
-
-### [03_Profile Data](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/03_Profile%20Data)
+<!-- ### [03_Profile Data](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/03_Profile%20Data)
 | File | Description |
 | --- | --- |
 |020_profile_sales.sql||
 |021_profile_dims.sql||
-|022_profile_meta.sql||
+|022_profile_meta.sql|| -->
+
 ### [04_L2](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/04_L2)
 | File | Description |
 | --- | --- |
 |00_Create_events.sql||
 |00_create_snap.sql||
 |030_L2_copy_from_L1.sql||
-|032_Prep_for_pbi.sql||
+|032_Prep_for_pbi.sql|Create .parquet files for powerbi load|
 |033_check_parquets.sql||
 |034_profile_parquets.py||
-|035_parquets_to_csv.py||
+|035_parquets_to_csv.py|Converts .parquet to .csv|
 |041_L2_sales_long.sql||
 
 ### [05_Enrichment](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/05_Enrichment)
 | File | Description |
 | --- | --- |
-|00_Create_events.sql||
-|00_create_snap.sql||
-|030_L2_copy_from_L1.sql||
-|032_Prep_for_pbi.sql||
-|033_check_parquets.sql||
-|034_profile_parquets.py||
-|035_parquets_to_csv.py||
-|041_L2_sales_long.sql||
+|db_check.sql||
+|kpi_cat_summary.sql||
+|kpi_event_correlations.sql|Assess sales uplift or downlift based on calendar events (eg black fiday)|
+|kpi_month_var.sql||
+|kpi_product_coeff.sql||
+|kpi_seasonality_strength.sql||
+|kpi_store_coverage.sql||
+|l2_calendar_events.sql|Creates a calendar events table (eg black friday)|x
+|l2_macros_event_window_lift.sql|Used in event correlations to window event dates|
+|l2_macros.sql||
+
 ### [99_Utility](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/99_Utility)
 | File | Description |
 | --- | --- |
 |900_convert_csvs_to_markdown.p||
 |901_export_tables_to_md.py||
 |904_database_profiles.py||
+
