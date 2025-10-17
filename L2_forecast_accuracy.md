@@ -12,6 +12,8 @@ This page contains table summaries and column profiles.
 | `dim_product` | 3,049 |
 | `dim_sell_prices` | 6,841,121 |
 | `dim_store` | 10 |
+| `event_windows_pearson_correlations` | 1 |
+| `event_window_lifts` | 78 |
 | `l2_sales` | 30,490 |
 | `l2_sales_long` | 18,939,271 |
 | `sales_profile` | 3,049 |
@@ -23,21 +25,23 @@ This page contains table summaries and column profiles.
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
-| `date_key` | BIGINT | 8 | 1,969 | 0 | 1,969 | 1 | 1969 | [1, 2, 3] |
-| `is_superbowl` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
-| `is_valentines` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
-| `is_presidents_day` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
-| `is_easter` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
-| `is_cinco_de_mayo` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
-| `is_orthodox_easter` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
-| `is_independence_day` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
-| `is_new_year` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [1, 0] |
-| `is_valentines_1` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
-| `is_christmas` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
-| `is_black_friday` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [0, 1] |
-| `is_month_end` | INTEGER | 4 | 1,969 | 0 | 1 | 0 | 0 | [0] |
-| `is_month_start` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [1, 0] |
-| `is_weekend` | INTEGER | 4 | 1,969 | 0 | 2 | 0 | 1 | [1, 0] |
+| `date_key` | BIGINT | 8 | 1,969 | 0 | 1,969 | 1.0 | 1969.0 | [1, 2, 3] |
+| `date` | UNKNOWN |  | 1,969 | 0 | 1,969 | nan | nan | [Timestamp('2011-01-29 00:00:00'), Timestamp('2011-01-30 00:00:00'), Timestamp('2011-01-31 00:00:00')] |
+| `month` | BIGINT | 8 | 1,969 | 0 | 12 | 1.0 | 12.0 | [1, 2, 3] |
+| `weekday_index` | BIGINT | 8 | 1,969 | 0 | 7 | 1.0 | 7.0 | [1, 2, 3] |
+| `is_superbowl` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_valentines` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_presidents_day` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_easter` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_cinco_de_mayo` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_orthodox_easter` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_independence_day` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_new_year` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_christmas` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_black_friday` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_month_end` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [1, 0] |
+| `is_month_start` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
+| `is_weekend` | INTEGER | 4 | 1,969 | 0 | 2 | 0.0 | 1.0 | [1, 0] |
 
 ---
 ## `data_quality_kpis`
@@ -110,6 +114,29 @@ This page contains table summaries and column profiles.
 | `store_key` | BIGINT | 8 | 10 | 0 | 10 | 1.0 | 10.0 | [1, 2, 3] |
 | `store_id` | VARCHAR | 255 | 10 | 0 | 10 | nan | nan | ['CA_3', 'TX_2', 'CA_1'] |
 | `state_id` | VARCHAR | 255 | 10 | 0 | 3 | nan | nan | ['CA', 'TX', 'WI'] |
+
+---
+## `event_windows_pearson_correlations`
+
+**Row count:** 1
+
+| Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
+|---------|-----------|---------|--------|--------|---------|-----|-----|---------|
+| `r_weekend` | DOUBLE | 8 | 1 | 0 | 1 | 0.04791196602487394 | 0.04791196602487394 | [0.04791196602487394] |
+| `r_month_end` | DOUBLE | 8 | 1 | 0 | 1 | -0.013670265593969638 | -0.013670265593969638 | [-0.013670265593969638] |
+| `r_month_start` | DOUBLE | 8 | 1 | 0 | 1 | 0.008493970059913713 | 0.008493970059913713 | [0.008493970059913713] |
+
+---
+## `event_window_lifts`
+
+**Row count:** 78
+
+| Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
+|---------|-----------|---------|--------|--------|---------|-----|-----|---------|
+| `holiday` | VARCHAR | 255 | 78 | 0 | 13 | nan | nan | ['month_end', 'month_start', 'weekend'] |
+| `event_window` | VARCHAR | 255 | 78 | 0 | 6 | nan | nan | ['7_days_before', '3_days_before', '3_days_before_and_after'] |
+| `avg_sales` | DOUBLE | 8 | 78 | 5 | 73 | 8.888468635123909 | 11.504674347057827 | [9.739772952875486, 9.655644739671375, 9.793919707455917] |
+| `pct_lift` | DOUBLE | 8 | 78 | 5 | 59 | -12.15 | 15.96 | [-4.59, -5.41, -4.06] |
 
 ---
 ## `l2_sales`
