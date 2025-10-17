@@ -12,6 +12,7 @@ This page contains table summaries and column profiles.
 | `dim_store` | 10 |
 | `l2_sales` | 30,490 |
 | `l2_sales_long` | 18,939,271 |
+| `sales_profile` | 3,049 |
 
 ---
 ## `dim_calendar`
@@ -97,5 +98,21 @@ This page contains table summaries and column profiles.
 | `sell_price_key` | BIGINT | 8 | 18,939,271 | 0 | 5,110,257 | 1.0 | 6841121.0 | [1105921, 1105923, 1105924] |
 | `sales` | BIGINT | 8 | 18,939,271 | 0 | 418 | 1.0 | 763.0 | [1, 3, 4] |
 | `sales_value` | DOUBLE | 8 | 18,939,271 | 0 | 10,392 | 0.01 | 2164.3199999999997 | [14.47, 6.97, 1.94] |
+
+---
+## `sales_profile`
+
+**Row count:** 3,049
+
+| Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
+|---------|-----------|---------|--------|--------|---------|-----|-----|---------|
+| `product_key` | BIGINT | 8 | 3,049 | 0 | 3,049 | 1 | 3049 | [1, 2, 3] |
+| `obs` | BIGINT | 8 | 3,049 | 0 | 2,711 | 509 | 19322 | [3613, 11192, 3679] |
+| `avg_sales` | DOUBLE | 8 | 3,049 | 0 | 3,049 | 0.5577710109622411 | 161.91429156242907 | [2.4601826736784025, 3.451338456040043, 14.902805110084246] |
+| `std_sales` | DOUBLE | 8 | 3,049 | 0 | 3,049 | 0.24707429287744254 | 179.19680230189266 | [1.0565845993672665, 3.1295487887190516, 6.431394041370411] |
+| `coeff_var` | DOUBLE | 8 | 3,049 | 0 | 3,049 | 0.19096830292369238 | 3.857164904777416 | [0.42947404299351805, 0.9067638044139541, 0.43155593821853677] |
+| `coeff_one_or_higher` | BOOLEAN | 1 | 3,049 | 0 | 2 | False | True | [False, True] |
+| `has_missing_sales` | BOOLEAN | 1 | 3,049 | 0 | 1 | False | False | [False] |
+| `has_negative_sales` | BOOLEAN | 1 | 3,049 | 0 | 1 | False | False | [False] |
 
 ---
