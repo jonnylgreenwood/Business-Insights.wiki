@@ -45,7 +45,7 @@ This page contains table summaries and column profiles.
 | `product_key` | BIGINT | 8 | 3,049 | 0 | 3,049 | 1.0 | 3049.0 | [1, 2, 3] |
 | `cat_id` | VARCHAR | 255 | 3,049 | 0 | 3 | nan | nan | ['HOBBIES', 'HOUSEHOLD', 'FOODS'] |
 | `dept_id` | VARCHAR | 255 | 3,049 | 0 | 7 | nan | nan | ['HOBBIES_1', 'HOBBIES_2', 'HOUSEHOLD_1'] |
-| `item_id` | VARCHAR | 255 | 3,049 | 0 | 3,049 | nan | nan | ['HOBBIES_1_006', 'HOBBIES_1_080', 'HOBBIES_1_093'] |
+| `item_id` | VARCHAR | 255 | 3,049 | 0 | 3,049 | nan | nan | ['HOBBIES_1_013', 'HOBBIES_1_014', 'HOBBIES_1_020'] |
 
 ---
 ## `dim_sell_prices`
@@ -55,10 +55,10 @@ This page contains table summaries and column profiles.
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
 | `sell_price_key` | BIGINT | 8 | 6,841,121 | 0 | 6,841,121 | 1.0 | 6841121.0 | [1, 2, 3] |
-| `store_key` | BIGINT | 8 | 6,841,121 | 0 | 10 | 1.0 | 10.0 | [6, 4, 2] |
-| `product_key` | BIGINT | 8 | 6,841,121 | 0 | 3,049 | 1.0 | 3049.0 | [219, 2307, 2095] |
-| `wm_yr_wk` | BIGINT | 8 | 6,841,121 | 0 | 282 | 11101.0 | 11621.0 | [11432, 11539, 11541] |
-| `sell_price` | DOUBLE | 8 | 6,841,121 | 0 | 1,048 | 0.01 | 107.32 | [7.88, 4.97, 5.98] |
+| `store_key` | BIGINT | 8 | 6,841,121 | 0 | 10 | 1.0 | 10.0 | [3, 4, 9] |
+| `product_key` | BIGINT | 8 | 6,841,121 | 0 | 3,049 | 1.0 | 3049.0 | [125, 2354, 1251] |
+| `wm_yr_wk` | BIGINT | 8 | 6,841,121 | 0 | 282 | 11101.0 | 11621.0 | [11302, 11225, 11330] |
+| `sell_price` | DOUBLE | 8 | 6,841,121 | 0 | 1,048 | 0.01 | 107.32 | [2.24, 8.88, 2.88] |
 
 ---
 ## `dim_store`
@@ -68,7 +68,7 @@ This page contains table summaries and column profiles.
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
 | `store_key` | BIGINT | 8 | 10 | 0 | 10 | 1.0 | 10.0 | [1, 2, 3] |
-| `store_id` | VARCHAR | 255 | 10 | 0 | 10 | nan | nan | ['CA_3', 'TX_2', 'WI_2'] |
+| `store_id` | VARCHAR | 255 | 10 | 0 | 10 | nan | nan | ['CA_3', 'TX_2', 'CA_1'] |
 | `state_id` | VARCHAR | 255 | 10 | 0 | 3 | nan | nan | ['CA', 'TX', 'WI'] |
 
 ---
@@ -80,11 +80,7 @@ This page contains table summaries and column profiles.
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
 | `d_1 → d_1941` | BIGINT | 8 | varies | varies | ~ | 0 | max per day | 1941 sequential daily columns |
 | `sales_key` | BIGINT | 8 | 30,490 | 0 | 30,490 | 1 | 30490 | [1, 2, 3] |
-| `store_key` | BIGINT | 8 | 30,490 | 0 | 10 | 1 | 10 | [5, 6, 1] |
-| `product_key` | BIGINT | 8 | 30,490 | 0 | 3,049 | 1 | 3049 | [2073, 780, 1870] |
-| `id` | VARCHAR | 255 | 30,490 | 0 | 30,490 | None | None | ['HOBBIES_1_001_CA_1_evaluation', 'HOBBIES_1_002_CA_1_evaluation', 'HOBBIES_1_003_CA_1_evaluation'] |
-| `dept_id` | VARCHAR | 255 | 30,490 | 0 | 7 | None | None | ['HOBBIES_1', 'HOBBIES_2', 'HOUSEHOLD_1'] |
-| `cat_id` | VARCHAR | 255 | 30,490 | 0 | 3 | None | None | ['HOBBIES', 'HOUSEHOLD', 'FOODS'] |
-| `state_id` | VARCHAR | 255 | 30,490 | 0 | 3 | None | None | ['CA', 'TX', 'WI'] |
+| `store_key` | BIGINT | 8 | 30,490 | 0 | 10 | 1 | 10 | [3, 6, 1] |
+| `product_key` | BIGINT | 8 | 30,490 | 0 | 3,049 | 1 | 3049 | [2037, 381, 945] |
 
 ---
