@@ -31,7 +31,7 @@ Purpose: Deliver curated, analysis-ready data for reporting and forecasting.
 * Exports to lightweight Parquet files for Power BI ingestion.
 
 ## [forecast-accuracy-analysis/SQL/](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL)
-# [01_Setup_Database](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/01_Setup_Database)
+### [01_Setup_Database](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/01_Setup_Database)
 * 001, 002, 003 - Create databases for L0, L1, L2
 * 010 - Reads csv files, which are placed into L0 unedited
 
