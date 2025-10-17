@@ -11,7 +11,6 @@ This page contains table summaries and column profiles.
 | `dim_sell_prices` | 6,841,121 |
 | `dim_store` | 10 |
 | `l1_sales` | 30,490 |
-| `l1_sales_long` | 18,939,271 |
 
 ---
 ## `dim_calendar`
@@ -44,9 +43,9 @@ This page contains table summaries and column profiles.
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
 | `product_key` | BIGINT | 8 | 3,049 | 0 | 3,049 | 1.0 | 3049.0 | [1, 2, 3] |
-| `category_id` | VARCHAR | 255 | 3,049 | 0 | 3 | nan | nan | ['HOBBIES', 'HOUSEHOLD', 'FOODS'] |
-| `department_id` | VARCHAR | 255 | 3,049 | 0 | 7 | nan | nan | ['HOBBIES_1', 'HOBBIES_2', 'HOUSEHOLD_1'] |
-| `product_id` | VARCHAR | 255 | 3,049 | 0 | 3,049 | nan | nan | ['HOBBIES_1_056', 'HOBBIES_1_069', 'HOBBIES_1_076'] |
+| `cat_id` | VARCHAR | 255 | 3,049 | 0 | 3 | nan | nan | ['HOBBIES', 'HOUSEHOLD', 'FOODS'] |
+| `dept_id` | VARCHAR | 255 | 3,049 | 0 | 7 | nan | nan | ['HOBBIES_1', 'HOBBIES_2', 'HOUSEHOLD_1'] |
+| `item_id` | VARCHAR | 255 | 3,049 | 0 | 3,049 | nan | nan | ['HOBBIES_1_006', 'HOBBIES_1_080', 'HOBBIES_1_093'] |
 
 ---
 ## `dim_sell_prices`
@@ -55,10 +54,11 @@ This page contains table summaries and column profiles.
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
-| `store_id` | VARCHAR | 255 | 6,841,121 | 0 | 10 | nan | nan | ['CA_2', 'CA_3', 'CA_4'] |
-| `product_id` | VARCHAR | 255 | 6,841,121 | 0 | 3,049 | nan | nan | ['HOUSEHOLD_1_326', 'HOUSEHOLD_1_327', 'HOUSEHOLD_1_329'] |
-| `week_id` | BIGINT | 8 | 6,841,121 | 0 | 282 | 11101.0 | 11621.0 | [11452, 11521, 11611] |
-| `sell_price` | DOUBLE | 8 | 6,841,121 | 0 | 1,048 | 0.01 | 107.32 | [4.88, 0.97, 4.97] |
+| `sell_price_key` | BIGINT | 8 | 6,841,121 | 0 | 6,841,121 | 1.0 | 6841121.0 | [1, 2, 3] |
+| `store_key` | BIGINT | 8 | 6,841,121 | 0 | 10 | 1.0 | 10.0 | [6, 4, 2] |
+| `product_key` | BIGINT | 8 | 6,841,121 | 0 | 3,049 | 1.0 | 3049.0 | [219, 2307, 2095] |
+| `wm_yr_wk` | BIGINT | 8 | 6,841,121 | 0 | 282 | 11101.0 | 11621.0 | [11432, 11539, 11541] |
+| `sell_price` | DOUBLE | 8 | 6,841,121 | 0 | 1,048 | 0.01 | 107.32 | [7.88, 4.97, 5.98] |
 
 ---
 ## `dim_store`
@@ -68,8 +68,8 @@ This page contains table summaries and column profiles.
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
 | `store_key` | BIGINT | 8 | 10 | 0 | 10 | 1.0 | 10.0 | [1, 2, 3] |
-| `store_id` | VARCHAR | 255 | 10 | 0 | 10 | nan | nan | ['TX_1', 'WI_3', 'WI_2'] |
-| `state_id` | VARCHAR | 255 | 10 | 0 | 3 | nan | nan | ['TX', 'WI', 'CA'] |
+| `store_id` | VARCHAR | 255 | 10 | 0 | 10 | nan | nan | ['CA_3', 'TX_2', 'WI_2'] |
+| `state_id` | VARCHAR | 255 | 10 | 0 | 3 | nan | nan | ['CA', 'TX', 'WI'] |
 
 ---
 ## `l1_sales`
@@ -79,25 +79,12 @@ This page contains table summaries and column profiles.
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
 | `d_1 → d_1941` | BIGINT | 8 | varies | varies | ~ | 0 | max per day | 1941 sequential daily columns |
-| `store_id` | VARCHAR | 255 | 30,490 | 0 | 10 | None | None | ['CA_1', 'CA_2', 'CA_3'] |
-| `product_id` | VARCHAR | 255 | 30,490 | 0 | 3,049 | None | None | ['HOBBIES_1_001', 'HOBBIES_1_002', 'HOBBIES_1_003'] |
+| `sales_key` | BIGINT | 8 | 30,490 | 0 | 30,490 | 1 | 30490 | [1, 2, 3] |
+| `store_key` | BIGINT | 8 | 30,490 | 0 | 10 | 1 | 10 | [5, 6, 1] |
+| `product_key` | BIGINT | 8 | 30,490 | 0 | 3,049 | 1 | 3049 | [2073, 780, 1870] |
 | `id` | VARCHAR | 255 | 30,490 | 0 | 30,490 | None | None | ['HOBBIES_1_001_CA_1_evaluation', 'HOBBIES_1_002_CA_1_evaluation', 'HOBBIES_1_003_CA_1_evaluation'] |
-| `item_id` | VARCHAR | 255 | 30,490 | 0 | 3,049 | None | None | ['HOBBIES_1_001', 'HOBBIES_1_002', 'HOBBIES_1_003'] |
 | `dept_id` | VARCHAR | 255 | 30,490 | 0 | 7 | None | None | ['HOBBIES_1', 'HOBBIES_2', 'HOUSEHOLD_1'] |
 | `cat_id` | VARCHAR | 255 | 30,490 | 0 | 3 | None | None | ['HOBBIES', 'HOUSEHOLD', 'FOODS'] |
-| `store_id_1` | VARCHAR | 255 | 30,490 | 0 | 10 | None | None | ['CA_1', 'CA_2', 'CA_3'] |
 | `state_id` | VARCHAR | 255 | 30,490 | 0 | 3 | None | None | ['CA', 'TX', 'WI'] |
-
----
-## `l1_sales_long`
-
-**Row count:** 18,939,271
-
-| Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
-|---------|-----------|---------|--------|--------|---------|-----|-----|---------|
-| `product_key` | BIGINT | 8 | 18,939,271 | 0 | 3,049 | 1 | 3049 | [1886, 2294, 184] |
-| `store_key` | BIGINT | 8 | 18,939,271 | 0 | 10 | 1 | 10 | [4, 5, 8] |
-| `date_key` | BIGINT | 8 | 18,939,271 | 0 | 1,941 | 1 | 1941 | [902, 917, 919] |
-| `sales` | BIGINT | 8 | 18,939,271 | 0 | 418 | 1 | 763 | [1, 2, 3] |
 
 ---
