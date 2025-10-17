@@ -4,7 +4,8 @@
 `Sample data` [calendar_events.md](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/exports/calendar_events.md)
 `SQL script` [Forecast-Accuracy-Analysis/SQL/05_Enrichment/kpi_event_correlations.sql](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/SQL/05_Enrichment/kpi_event_correlations.sql)
 
-### Pearson correlation
+## Pearson correlation
+`SQL script` [kpi_event_correlations.sql](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/SQL/05_Enrichment/kpi_event_correlations.sql)
 |    |   r_weekend |   r_month_end |   r_month_start |
 |----|-------------|---------------|-----------------|
 |  0 |    0.047912 |    -0.0136703 |      0.00849397 |
@@ -12,7 +13,10 @@
 * Month End - Essentially no relationship — a tiny negative tilt, maybe mildly lower sales right before close
 * Month Start - Almost flat — no real linear link between start of month and sales
 
-https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/exports/sales_profile.md
+## Sales Profile
+### At product_key level
+`kpi_product_coeff.sql` (https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/SQL/05_Enrichment/kpi_product_coeff.sql)
+`sales_profile.md` (https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/exports/sales_profile.md)
 |    |   product_key |   obs |   avg_sales |   std_sales |   coeff_var | coeff_one_or_higher   | has_missing_sales   | has_negative_sales   |
 |----|---------------|-------|-------------|-------------|-------------|-----------------------|---------------------|----------------------|
 |  0 |             1 |  3613 |     2.46018 |    1.05658  |    0.429474 | False                 | False               | False                |
@@ -26,7 +30,15 @@ https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/exports/
 |  8 |             9 |  5200 |     9.44374 |    4.68907  |    0.496527 | False                 | False               | False                |
 |  9 |            10 |  1857 |    19.7659  |    7.56403  |    0.382681 | False                 | False               | False                |
 
-https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/exports/data_quality_kpis.md
+### Summary
+`SQL script` https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/SQL/05_Enrichment/kpi_product_coeff.sql
+`Sample data` [data_quality_kpis.md](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/blob/main/exports/data_quality_kpis.md)
 |    |   total_products |   tot_coeff_one_or_higher |   tot_missing_sales |   tot_negative_sales |   pct_high_variability |
 |----|------------------|---------------------------|---------------------|----------------------|------------------------|
 |  0 |             3049 |                       164 |                   0 |                    0 |                   5.38 |
+
+* total_products - 3,049 products in the dataset
+* tot_coeff_one_or_higher - 164 products have a coefficient of variation (CV) ≥ 1, meaning their sales are highly volatile relative to their mean.
+* tot_missing_sales - No missing sales records
+* tot_negative_sales - No negatives, suggests sales are already cleaned.
+* pct_high_variability - 5.38 %, about 1 in 20 products show extremely volatile sales patterns. These are flagged.
