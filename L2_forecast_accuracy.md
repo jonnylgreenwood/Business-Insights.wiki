@@ -17,6 +17,8 @@ This page contains table summaries and column profiles.
 | `meta_all_tables` | 11 |
 
 ---
+## `dim_calendar`
+
 **Row count:** 1,969
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -37,6 +39,8 @@ This page contains table summaries and column profiles.
 | `snap_WI` | BIGINT | 8 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
 
 ---
+## `dim_event`
+
 **Row count:** 167
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -46,6 +50,8 @@ This page contains table summaries and column profiles.
 | `event_type` | VARCHAR | 255 | 167 | 0 | 4 | None | None | ['Sporting', 'Cultural', 'National'] |
 
 ---
+## `dim_product`
+
 **Row count:** 3,049
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -56,6 +62,8 @@ This page contains table summaries and column profiles.
 | `product_id` | VARCHAR | 255 | 3,049 | 0 | 3,049 | nan | nan | ['HOBBIES_1_056', 'HOBBIES_1_069', 'HOBBIES_1_076'] |
 
 ---
+## `dim_sell_prices`
+
 **Row count:** 6,841,121
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -66,6 +74,8 @@ This page contains table summaries and column profiles.
 | `sell_price` | DOUBLE | 8 | 6,841,121 | 0 | 1,048 | 0.01 | 107.32 | [4.88, 0.97, 4.97] |
 
 ---
+## `dim_snap`
+
 **Row count:** 5,907
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -75,6 +85,8 @@ This page contains table summaries and column profiles.
 | `snap_flag` | BIGINT | 8 | 5,907 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
 
 ---
+## `dim_store`
+
 **Row count:** 10
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -84,6 +96,8 @@ This page contains table summaries and column profiles.
 | `state_id` | VARCHAR | 255 | 10 | 0 | 3 | nan | nan | ['TX', 'WI', 'CA'] |
 
 ---
+## `l2_sales_long`
+
 **Row count:** 18,939,271
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -94,6 +108,8 @@ This page contains table summaries and column profiles.
 | `sales` | BIGINT | 8 | 18,939,271 | 0 | 418 | 1.0 | 763.0 | [1, 2, 3] |
 
 ---
+## `meta_all_columns`
+
 **Row count:** 5,889
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -107,6 +123,8 @@ This page contains table summaries and column profiles.
 | `column_index` | INTEGER | 4 | 5,889 | 0 | 1,949 | 1 | 1949 | [1, 2, 3] |
 
 ---
+## `meta_all_tables`
+
 **Row count:** 11
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |

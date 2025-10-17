@@ -14,6 +14,8 @@ This page contains table summaries and column profiles.
 | `l1_sales_long` | 18,939,271 |
 
 ---
+## `dim_calendar`
+
 **Row count:** 1,969
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -35,6 +37,8 @@ This page contains table summaries and column profiles.
 | `snap_WI` | BIGINT | 8 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
 
 ---
+## `dim_product`
+
 **Row count:** 3,049
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -45,6 +49,8 @@ This page contains table summaries and column profiles.
 | `product_id` | VARCHAR | 255 | 3,049 | 0 | 3,049 | nan | nan | ['HOBBIES_1_056', 'HOBBIES_1_069', 'HOBBIES_1_076'] |
 
 ---
+## `dim_sell_prices`
+
 **Row count:** 6,841,121
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -55,6 +61,8 @@ This page contains table summaries and column profiles.
 | `sell_price` | DOUBLE | 8 | 6,841,121 | 0 | 1,048 | 0.01 | 107.32 | [4.88, 0.97, 4.97] |
 
 ---
+## `dim_store`
+
 **Row count:** 10
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -64,6 +72,8 @@ This page contains table summaries and column profiles.
 | `state_id` | VARCHAR | 255 | 10 | 0 | 3 | nan | nan | ['TX', 'WI', 'CA'] |
 
 ---
+## `l1_sales`
+
 **Row count:** 30,490
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -79,6 +89,8 @@ This page contains table summaries and column profiles.
 | `state_id` | VARCHAR | 255 | 30,490 | 0 | 3 | None | None | ['CA', 'TX', 'WI'] |
 
 ---
+## `l1_sales_long`
+
 **Row count:** 18,939,271
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |

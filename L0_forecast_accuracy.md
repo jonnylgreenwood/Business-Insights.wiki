@@ -13,6 +13,8 @@ This page contains table summaries and column profiles.
 | `sell_prices` | 6,841,121 |
 
 ---
+## `calendar`
+
 **Row count:** 1,969
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -33,6 +35,8 @@ This page contains table summaries and column profiles.
 | `snap_WI` | BIGINT | 8 | 1,969 | 0 | 2 | 0.0 | 1.0 | [0, 1] |
 
 ---
+## `sales_train_evaluation`
+
 **Row count:** 30,490
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -46,6 +50,8 @@ This page contains table summaries and column profiles.
 | `state_id` | VARCHAR | 255 | 30,490 | 0 | 3 | None | None | ['CA', 'TX', 'WI'] |
 
 ---
+## `sales_train_validation`
+
 **Row count:** 30,490
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -59,6 +65,8 @@ This page contains table summaries and column profiles.
 | `state_id` | VARCHAR | 255 | 30,490 | 0 | 3 | None | None | ['CA', 'TX', 'WI'] |
 
 ---
+## `sample_submission`
+
 **Row count:** 60,980
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
@@ -94,6 +102,8 @@ This page contains table summaries and column profiles.
 | `F28` | BIGINT | 8 | 60,980 | 0 | 1 | 0.0 | 0.0 | [0] |
 
 ---
+## `sell_prices`
+
 **Row count:** 6,841,121
 
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
