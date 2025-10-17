@@ -6,6 +6,7 @@ This page contains table summaries and column profiles.
 
 | Table | Row Count |
 |--------|------------|
+| `data_quality_kpis` | 1 |
 | `dim_calendar` | 1,969 |
 | `dim_product` | 3,049 |
 | `dim_sell_prices` | 6,841,121 |
@@ -13,6 +14,19 @@ This page contains table summaries and column profiles.
 | `l2_sales` | 30,490 |
 | `l2_sales_long` | 18,939,271 |
 | `sales_profile` | 3,049 |
+
+---
+## `data_quality_kpis`
+
+**Row count:** 1
+
+| Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
+|---------|-----------|---------|--------|--------|---------|-----|-----|---------|
+| `total_products` | BIGINT | 8 | 1 | 0 | 1 | 3049.0 | 3049.0 | [3049] |
+| `tot_coeff_one_or_higher` | DOUBLE | 8 | 1 | 0 | 1 | 164.0 | 164.0 | [164.0] |
+| `tot_missing_sales` | DOUBLE | 8 | 1 | 0 | 1 | 0.0 | 0.0 | [0.0] |
+| `tot_negative_sales` | DOUBLE | 8 | 1 | 0 | 1 | 0.0 | 0.0 | [0.0] |
+| `pct_high_variability` | DOUBLE | 8 | 1 | 0 | 1 | 5.38 | 5.38 | [5.38] |
 
 ---
 ## `dim_calendar`
@@ -108,9 +122,9 @@ This page contains table summaries and column profiles.
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
 | `product_key` | BIGINT | 8 | 3,049 | 0 | 3,049 | 1 | 3049 | [1, 2, 3] |
 | `obs` | BIGINT | 8 | 3,049 | 0 | 2,711 | 509 | 19322 | [3613, 11192, 3679] |
-| `avg_sales` | DOUBLE | 8 | 3,049 | 0 | 3,049 | 0.5577710109622411 | 161.91429156242907 | [2.4601826736784025, 3.451338456040043, 14.902805110084246] |
-| `std_sales` | DOUBLE | 8 | 3,049 | 0 | 3,049 | 0.24707429287744254 | 179.19680230189266 | [1.0565845993672665, 3.1295487887190516, 6.431394041370411] |
-| `coeff_var` | DOUBLE | 8 | 3,049 | 0 | 3,049 | 0.19096830292369238 | 3.857164904777416 | [0.42947404299351805, 0.9067638044139541, 0.43155593821853677] |
+| `avg_sales` | DOUBLE | 8 | 3,049 | 0 | 3,049 | 0.5577710109622411 | 161.914291562429 | [2.4601826736784025, 3.45133845604005, 14.902805110084252] |
+| `std_sales` | DOUBLE | 8 | 3,049 | 0 | 3,049 | 0.24707429287744254 | 179.19680230189266 | [1.056584599367266, 3.129548788719051, 6.431394041370409] |
+| `coeff_var` | DOUBLE | 8 | 3,049 | 0 | 3,049 | 0.1909683029236924 | 3.8571649047774117 | [0.4294740429935179, 0.9067638044139521, 0.4315559382185365] |
 | `coeff_one_or_higher` | BOOLEAN | 1 | 3,049 | 0 | 2 | False | True | [False, True] |
 | `has_missing_sales` | BOOLEAN | 1 | 3,049 | 0 | 1 | False | False | [False] |
 | `has_negative_sales` | BOOLEAN | 1 | 3,049 | 0 | 1 | False | False | [False] |
