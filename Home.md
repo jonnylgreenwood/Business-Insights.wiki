@@ -9,7 +9,7 @@ Database and table profiles are documented below.
 
 # SQL
 # [L0_forecast_accuracy](L0_forecast_accuracy)
-## 🧩 Layer 0 (L0) — Raw Data Layer
+## 🧩 Layer 0 (L0) Database — Raw Data Layer
 
 Purpose: Hold untransformed source data exactly as received.
 * Directly loaded from CSVs or external extracts (e.g., sales, prices, calendar).
@@ -18,7 +18,7 @@ Purpose: Hold untransformed source data exactly as received.
 * Tables typically mirror upstream datasets (e.g. sales_train_validation, calendar, sell_prices).
 
 # [L1_forecast_accuracy](L1_forecast_accuracy)
-## 🧱 Layer 1 (L1) — Modeling & Integration Layer
+## 🧱 Layer 1 (L1) Database — Modeling & Integration Layer
 
 Purpose: Standardize and reshape raw data for consistency and relational modeling.
 * Unpivots wide sales data (e.g., daily d_ columns → date/sales format).
@@ -27,7 +27,7 @@ Purpose: Standardize and reshape raw data for consistency and relational modelin
 * Handles data type alignment, missing-value handling, and normalization.
 
 # [L2_forecast_accuracy](L2_forecast_accuracy)
-## 📊 Layer 2 (L2) — Analytics & Presentation Layer
+## 📊 Layer 2 (L2) Database — Analytics & Presentation Layer
 
 Purpose: Deliver curated, analysis-ready data for reporting and forecasting.
 * Builds fact tables for Power BI or analytical models (e.g. fact_sales_enriched).
