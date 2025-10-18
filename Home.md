@@ -1,6 +1,9 @@
 Welcome to the Forecast-Accuracy-Analysis wiki!
 **Please use the navigation on the right to explore further pages**
+
 [Code](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis)
+
+Data source: [Walmart retail, M5 Forecasting - Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data)
 
 Database and table profiles are documented below.
 
