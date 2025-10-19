@@ -47,8 +47,8 @@ Purpose: Deliver curated, analysis-ready data for reporting and forecasting.
 ### [02_L1](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/02_L1)
 | File | Description |
 | --- | --- |
-|012_L1_hierarchies.sql|Copies from L0 to L1|
-|015_L1_sales_columns_helper.sql|Is used to generate a list of date column headers from L0.sales_train_evaluation|
+|012_L1_hierarchies.sql|Copies from L0 to L1. Uses L1 and attaches L0|
+|015_L1_sales_columns_helper.sql|Helper file - is used to generate a list of date column headers from L0.sales_train_evaluation. Cannot be dynamic due to duckdb limitations|
 |016_L1_keys.sql|L1 tables are loaded and ROW_NUMBER() is used to create keys. These keys are then propagated as foreign keys to other tables|
 |017_L1_remove_after_keys.sql|Removes non-key columns with a key pair|
 
@@ -64,31 +64,31 @@ Purpose: Deliver curated, analysis-ready data for reporting and forecasting.
 | --- | --- |
 |00_Create_events.sql||
 |00_create_snap.sql||
-|030_L2_copy_from_L1.sql||
-|032_Prep_for_pbi.sql|Create .parquet files for powerbi load|
-|033_check_parquets.sql||
-|034_profile_parquets.py||
+|030_L2_copy_from_L1.sql|Copies from L1 to L2. Uses L2 and attaches L1|
+|032_Prep_for_pbi.sql|Create .parquet files for powerbi load using L2 data|
+|034_profile_parquets.py|Returns table_name, dtype, row count, unique value count and null count for all .parquet files in SQL/outputs/parquet|
 |035_parquets_to_csv.py|Converts .parquet to .csv|
-|041_L2_sales_long.sql||
+|041_L2_sales_long.sql|Unpivots dates in L2_sales and creates L2_sales_long table - Key table for analytics|
+
 
 ### [05_Enrichment](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/05_Enrichment)
 | File | Description |
 | --- | --- |
-|db_check.sql||
-|kpi_cat_summary.sql||
+|db_check.sql|SELECT current_database(); - used to confirm database being written to|
+|kpi_cat_summary.sql|Sumrizes data points by category|
 |kpi_event_correlations.sql|Assess sales uplift or downlift based on calendar events (eg black fiday)|
 |kpi_month_var.sql||
 |kpi_product_coeff.sql|[Statistical test: avg_sales, std_sales, coeff_var, coeff_one_or_higher, has_missing_sales, has_negative_sales](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/wiki/Data-Investigation#at-product_key-level)|
 |kpi_seasonality_strength.sql||
-|kpi_store_coverage.sql||
-|l2_calendar_events.sql|Creates a calendar events table (eg black friday)|x
+|kpi_store_coverage.sql|Returns product key and categories them into 5 ranges from least seasonality to most seasonality|
+|l2_calendar_events.sql|Creates a calendar events table (eg black friday)|
 |l2_macros_event_window_lift.sql|Used in event correlations to window event dates|
-|l2_macros.sql||
+|l2_macros.sql|Adds macro sales_join() to current database. sales_join() rebuilds the sales_long table with all calendar, store and product dimensions - used in most KPIs|
 
 ### [99_Utility](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis/tree/main/SQL/99_Utility)
 | File | Description |
 | --- | --- |
-|900_convert_csvs_to_markdown.p||
-|901_export_tables_to_md.py||
-|904_database_profiles.py||
+|900_convert_csvs_to_markdown.py|Converts csv to markdown|
+|901_export_tables_to_md.py|Converts table to markdown|
+|904_database_profiles.py|Used to generate markdown file per table, incl 'Column, SQL Type, Length, Count, Nulls, Unique, Min, Max, Sample'|
 
