@@ -44,19 +44,10 @@ Before starting, I defined clear goals for what I wanted to build and learn:
 
 **Please use the navigation on the right to explore further pages**
 
-A common question is, “Why take this layered, structured approach? Doesn’t it add unnecessary complexity?”
+People often ask why I built it this way when it looks more complex than necessary.
 
-At first glance, yes; building out L0–L2 databases, staging logic, and modular transformations can seem like overkill. But as dashboards and data ecosystems mature, maintainability, scalability, and data integrity become the true differentiators of professional solutions.
-
-Without a structured architecture, even minor schema changes, additional data sources, or refresh logic adjustments can lead to broken queries, duplicated logic, and inconsistent results across reports. By investing in a clear pipeline — separating raw, standardized, and curated layers — you create a foundation that’s:
-
-* Traceable: every number can be followed back to its raw source.
-* Repeatable: processes can be rerun automatically without manual rework.
-* Extensible: new data sources, forecasts, or regions can be integrated without rewriting large parts of the model.
-* Auditable: transformations are transparent and testable, passing what I call the “red-faced test” — you can confidently explain every figure.
-* Optimized: pre-aggregations and clean relationships mean the report performs quickly, even at enterprise scale.
-
-In short, the goal wasn’t just to build a working dashboard, but to demonstrate how a scalable analytics framework should be designed, and one that can evolve with growing data volumes, new business questions, and ongoing data governance requirements.
+The reason is scalability. Once new data sources or logic get added, a layered setup (raw → standardized → curated) makes everything easier to maintain, trace, and expand.
+Each layer has a clear purpose, so changes don’t break the whole model, and anyone can follow the flow from raw data to final dashboard.
 
 # Power BI Reporting
 ## [Interactive Dashboard on Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiOGNiYzk1MDItMWUwMS00MDhkLWIzOWItNzE0ZDNmNjkzZDZkIiwidCI6IjczYTViZmNkLTE5OGMtNGE3MS05NjhiLWJiYTY5NGI1ZGM5ZSJ9)
