@@ -3,7 +3,7 @@
 
 [Power BI](https://app.powerbi.com/view?r=eyJrIjoiOGNiYzk1MDItMWUwMS00MDhkLWIzOWItNzE0ZDNmNjkzZDZkIiwidCI6IjczYTViZmNkLTE5OGMtNGE3MS05NjhiLWJiYTY5NGI1ZGM5ZSJ9)
 
-This project is a personal initiative designed to demonstrate my end-to-end capabilities across **data analytics, engineering, and visualization**. It showcases not only technical execution, but also documentation, project management, and professional standards.
+This project is a personal initiative designed to demonstrate my end-to-end capabilities across **data analytics, engineering, and visualization**. It’s not only technical execution, but also documentation, project management, and professional standards.
 
 I used the [Walmart retail, M5 Forecasting - Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data) dataset for this, which is freely available online for anyone to download. While forecasting models were created, the main objective was to analyze and measure forecast performance — highlighting where the a forecast performs strongly, where it underperforms, and what drives those differences.
 
