@@ -1,4 +1,11 @@
-Welcome to the Forecast-Accuracy-Analysis wiki!
+# Welcome to the Forecast-Accuracy-Analysis wiki!
+
+This is a personal project I took on to showcase my capabilities across a range of skills and software.
+
+Before starting, I set out to create the following
+* a data pipeline, ranging from the initial ingestion of data, 
+
+
 **Please use the navigation on the right to explore further pages**
 
 [Code](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis)
