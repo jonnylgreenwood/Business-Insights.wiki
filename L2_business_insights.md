@@ -12,6 +12,9 @@ This page contains table summaries and column profiles.
 | `dim_product` | 3,049 |
 | `dim_sell_prices` | 6,841,121 |
 | `dim_store` | 10 |
+| `dq_results` | 58,580 |
+| `dq_truths` | 23,417 |
+| `dq_truths_sql` | 47,270 |
 | `l2_sales` | 30,490 |
 | `l2_sales_long` | 18,939,271 |
 | `l2_sales_long_extended` | 71,163,660 |
@@ -110,6 +113,63 @@ This page contains table summaries and column profiles.
 | `store_key` | BIGINT | 8 | 10 | 0 | 10 | 1.0 | 10.0 | [1, 2, 3] |
 | `store_id` | VARCHAR | 255 | 10 | 0 | 10 | nan | nan | ['CA_3', 'TX_2', 'TX_1'] |
 | `state_id` | VARCHAR | 255 | 10 | 0 | 3 | nan | nan | ['CA', 'TX', 'WI'] |
+
+---
+## `dq_results`
+
+**Row count:** 58,580
+
+| Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
+|---------|-----------|---------|--------|--------|---------|-----|-----|---------|
+| `truth_source` | VARCHAR | 255 | 58,580 | 0 | 5 | nan | nan | ['calendar.csv', 'sales_train_evaluation.csv', 'sales_train_validation.csv'] |
+| `target_table` | VARCHAR | 255 | 58,580 | 0 | 10 | nan | nan | ['calendar', 'dim_calendar', 'sales_train_evaluation'] |
+| `layer` | VARCHAR | 255 | 58,580 | 0 | 3 | nan | nan | ['L0', 'L1', 'L2'] |
+| `column_name` | VARCHAR | 255 | 58,580 | 16 | 1,997 | nan | nan | ['d', 'date', 'event_name_1'] |
+| `metric_type` | VARCHAR | 255 | 58,580 | 0 | 7 | nan | nan | ['row_count', 'distinct_count', 'dtype'] |
+| `dtype_truth` | VARCHAR | 255 | 58,580 | 64 | 3 | nan | nan | ['INTEGER', 'VARCHAR', 'DOUBLE'] |
+| `dtype_actual` | VARCHAR | 255 | 58,580 | 11,496 | 5 | nan | nan | ['INTEGER', 'VARCHAR', 'DATETIME'] |
+| `truth_value` | VARCHAR | 255 | 58,580 | 64 | 2,275 | nan | nan | ['1969.0', '<NA>', '0.0'] |
+| `actual_value` | VARCHAR | 255 | 58,580 | 11,496 | 2,302 | nan | nan | ['1969.0', '<NA>', '0.0'] |
+| `diff` | DOUBLE | 8 | 58,580 | 19,419 | 10 | -1.0 | 18908781.0 | [0.0, 365.0, 2382.0] |
+| `allowed_abs` | DOUBLE | 8 | 58,580 | 9,842 | 2,274 | 0.0 | 3893604664.55 | [98.45, 0.0, 1.5] |
+| `tolerance_pct` | DOUBLE | 8 | 58,580 | 9,788 | 1 | 0.05 | 0.05 | [0.05] |
+| `result` | VARCHAR | 255 | 58,580 | 0 | 3 | nan | nan | ['PASS', 'SKIPPED', 'FAIL'] |
+
+---
+## `dq_truths`
+
+**Row count:** 23,417
+
+| Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
+|---------|-----------|---------|--------|--------|---------|-----|-----|---------|
+| `source` | VARCHAR | 255 | 23,417 | 0 | 5 | None | None | ['sales_train_evaluation.csv', 'calendar.csv', 'sell_prices.csv'] |
+| `table_name` | VARCHAR | 255 | 23,417 | 0 | 5 | None | None | ['sales_train_evaluation', 'calendar', 'sell_prices'] |
+| `column_name` | VARCHAR | 255 | 23,417 | 5 | 1,990 | None | None | ['id', 'item_id', 'dept_id'] |
+| `metric_type` | VARCHAR | 255 | 23,417 | 0 | 7 | None | None | ['row_count', 'null_count', 'distinct_count'] |
+| `dtype` | VARCHAR | 255 | 23,417 | 0 | 3 | None | None | ['INTEGER', 'VARCHAR', 'DOUBLE'] |
+| `value_int` | DOUBLE | 8 | 23,417 | 15,586 | 75 | 0.0 | 6841121.0 | [30490.0, 0.0, 3049.0] |
+| `value_float` | DOUBLE | 8 | 23,417 | 11,744 | 2,244 | 0.0 | 77872093291.0 | [32631.0, 0.0, 360.0] |
+| `value_bool` | UNKNOWN |  | 23,417 | 23,417 | 0 | <NA> | <NA> | [] |
+| `value_date` | UNKNOWN |  | 23,417 | 23,417 | 0 | <NA> | <NA> | [] |
+| `value_str` | VARCHAR | 255 | 23,417 | 19,504 | 3 | None | None | ['VARCHAR', 'INTEGER', 'DOUBLE'] |
+
+---
+## `dq_truths_sql`
+
+**Row count:** 47,270
+
+| Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
+|---------|-----------|---------|--------|--------|---------|-----|-----|---------|
+| `source` | VARCHAR | 255 | 47,270 | 0 | 3 | None | None | ['L0_business_insights', 'L1_business_insights', 'L2_business_insights'] |
+| `table_name` | VARCHAR | 255 | 47,270 | 0 | 16 | None | None | ['calendar', 'sales_train_evaluation', 'sales_train_validation'] |
+| `column_name` | VARCHAR | 255 | 47,270 | 20 | 2,029 | None | None | ['date', 'wm_yr_wk', 'weekday'] |
+| `metric_type` | VARCHAR | 255 | 47,270 | 0 | 7 | None | None | ['row_count', 'null_count', 'distinct_count'] |
+| `dtype` | VARCHAR | 255 | 47,270 | 0 | 5 | None | None | ['INTEGER', 'DATETIME', 'VARCHAR'] |
+| `value_int` | DOUBLE | 8 | 47,270 | 31,446 | 101 | 0.0 | 71163660.0 | [1969.0, 0.0, 282.0] |
+| `value_float` | DOUBLE | 8 | 47,270 | 23,742 | 2,290 | -36.0 | 64771873779299.0 | [22342413.0, 11101.0, 11621.0] |
+| `value_bool` | UNKNOWN |  | 47,270 | 47,270 | 0 | <NA> | <NA> | [] |
+| `value_date` | UNKNOWN |  | 47,270 | 47,270 | 0 | <NA> | <NA> | [] |
+| `value_str` | VARCHAR | 255 | 47,270 | 39,356 | 10 | None | None | ['DATETIME', '2011-01-29', '2016-06-19'] |
 
 ---
 ## `l2_sales`
