@@ -1,4 +1,4 @@
-# 🗄️ L0_forecast_accuracy
+# 🗄️ L0_business_insights
 
 This page contains table summaries and column profiles.
 

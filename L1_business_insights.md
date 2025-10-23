@@ -1,4 +1,4 @@
-# 🗄️ L1_forecast_accuracy
+# 🗄️ L1_business_insights
 
 This page contains table summaries and column profiles.
 
@@ -55,10 +55,10 @@ This page contains table summaries and column profiles.
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
 | `sell_price_key` | BIGINT | 8 | 6,841,121 | 0 | 6,841,121 | 1.0 | 6841121.0 | [1, 2, 3] |
-| `store_key` | BIGINT | 8 | 6,841,121 | 0 | 10 | 1.0 | 10.0 | [6, 1, 4] |
-| `product_key` | BIGINT | 8 | 6,841,121 | 0 | 3,049 | 1.0 | 3049.0 | [546, 1334, 2466] |
-| `wm_yr_wk` | BIGINT | 8 | 6,841,121 | 0 | 282 | 11101.0 | 11621.0 | [11327, 11329, 11332] |
-| `sell_price` | DOUBLE | 8 | 6,841,121 | 0 | 1,048 | 0.01 | 107.32 | [8.26, 3.97, 4.34] |
+| `store_key` | BIGINT | 8 | 6,841,121 | 0 | 10 | 1.0 | 10.0 | [6, 5, 3] |
+| `product_key` | BIGINT | 8 | 6,841,121 | 0 | 3,049 | 1.0 | 3049.0 | [431, 54, 1988] |
+| `wm_yr_wk` | BIGINT | 8 | 6,841,121 | 0 | 282 | 11101.0 | 11621.0 | [11619, 11312, 11144] |
+| `sell_price` | DOUBLE | 8 | 6,841,121 | 0 | 1,048 | 0.01 | 107.32 | [3.97, 1.64, 7.97] |
 
 ---
 ## `dim_store`
@@ -68,7 +68,7 @@ This page contains table summaries and column profiles.
 | Column | SQL Type | Length | Count | Nulls | Unique | Min | Max | Sample |
 |---------|-----------|---------|--------|--------|---------|-----|-----|---------|
 | `store_key` | BIGINT | 8 | 10 | 0 | 10 | 1.0 | 10.0 | [1, 2, 3] |
-| `store_id` | VARCHAR | 255 | 10 | 0 | 10 | nan | nan | ['CA_3', 'TX_2', 'WI_2'] |
+| `store_id` | VARCHAR | 255 | 10 | 0 | 10 | nan | nan | ['CA_3', 'TX_2', 'TX_1'] |
 | `state_id` | VARCHAR | 255 | 10 | 0 | 3 | nan | nan | ['CA', 'TX', 'WI'] |
 
 ---
@@ -81,6 +81,6 @@ This page contains table summaries and column profiles.
 | `d_1 → d_1941` | BIGINT | 8 | varies | varies | ~ | 0 | max per day | 1941 sequential daily columns |
 | `sales_key` | BIGINT | 8 | 30,490 | 0 | 30,490 | 1 | 30490 | [1, 2, 3] |
 | `store_key` | BIGINT | 8 | 30,490 | 0 | 10 | 1 | 10 | [6, 8, 1] |
-| `product_key` | BIGINT | 8 | 30,490 | 0 | 3,049 | 1 | 3049 | [546, 1334, 2465] |
+| `product_key` | BIGINT | 8 | 30,490 | 0 | 3,049 | 1 | 3049 | [351, 1722, 1323] |
 
 ---
