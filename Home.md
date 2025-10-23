@@ -2,14 +2,14 @@
 
 ## 🎯 Objectives  
 
-This project was designed with a **business lens** — not only to demonstrate technical capability, but to show how structured data design enables *actionable insight*.  
-The goal was to build a framework that makes it easy to pull meaningful conclusions from **sales analysis**, **forecast performance**, and **data quality validation** — all within a scalable, maintainable environment.  
+This project was designed with a **business lens**. I not only wanted to test my technical capability, but show how structured data design enables *actionable insight*.  
+The goal was to build a framework that makes it easy to pull meaningful conclusions from **sales analysis**, **forecast performance**, and **data quality validation,** as well as allowing myself to experiment with techniques such as statistical analysis in SQL and more data science-orientated approaches.
 
 Alongside the technical build, I aimed to answer a few key questions a hiring manager or stakeholder might ask:  
 
 - **What business problem does this solve, and why does it matter?**  
   Many analytics teams struggle with disconnected datasets, inconsistent logic, and slow analysis cycles.  
-  This project simulates how a structured data model can align sales, forecast, and data quality views — turning fragmented reporting into an integrated insight layer.  
+  This project simulates how a structured data model can align sales, forecast, and data quality views all within a single process.
 
 - **How does the pipeline enable valuable, actionable insights?**  
   By separating raw, standardised, and curated data (L0 → L2), each layer has a clear function:  
@@ -18,13 +18,11 @@ Alongside the technical build, I aimed to answer a few key questions a hiring ma
   - L2 empowers analysts to explore bias, accuracy, and sales trends without touching source logic.  
 
 - **What business value does this create?**  
-  The result is a unified dataset that supports faster decision-making — for example, identifying underperforming product lines, quantifying forecast bias, or flagging data quality issues before they affect reporting.  
+  The result is a unified dataset that supports faster decision-making. For example, identifying underperforming product lines, quantifying forecast bias, or flagging data quality issues before they affect reporting.  
 
 - **How does this reflect professional readiness?**  
   Every step follows practices used in real teams: documented transformations, naming conventions, reusable SQL patterns, and transparent lineage.  
   It’s designed so another analyst could onboard quickly and trust the process end-to-end.  
-
-In short: this project shows how thoughtful data architecture turns raw numbers into a foundation for smarter, quicker business insight.
 
 I used the publicly available **[Walmart M5 Forecasting – Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data)** dataset, chosen for its realistic retail structure and multi-hierarchy forecasting challenges.  
 
@@ -40,7 +38,7 @@ A fully traceable and repeatable ETL structure designed for scale.
 | **L1: Standardisation & Reshaping** | Clean, normalise, and model for consistency | Joins, transformations, and type harmonisation |
 | **L2: Curated Data** | Optimised for reporting and scenario analysis | Calculated fields, MAPE/Bias logic, and business metrics |
 
-Each layer has a defined role, making the model resilient to change — new data or rules can be added without disrupting upstream logic.  
+Each layer has a defined role, making the model resilient to change. For example, if additional stores become available VIA a different data source, then this would be ingested as-is into L0, normalised and pushed into combined tables in L1, and ready for the existing curations in L2.
 
 ---
 
