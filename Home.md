@@ -1,54 +1,102 @@
-# Welcome to the Forecast-Accuracy-Analysis Wiki
-[Code](https://github.com/jonnylgreenwood/Forecast-Accuracy-Analysis)
+# Welcome to the Business Insights Wiki
 
-[Power BI](https://app.powerbi.com/view?r=eyJrIjoiOGNiYzk1MDItMWUwMS00MDhkLWIzOWItNzE0ZDNmNjkzZDZkIiwidCI6IjczYTViZmNkLTE5OGMtNGE3MS05NjhiLWJiYTY5NGI1ZGM5ZSJ9)
+## 🎯 Objectives  
 
-This project is a personal initiative, where I wanted to test my end-to-end capabilities across **data analytics, engineering, and visualisation**. It not only about technical execution, but also documentation, project management, and professional standards.
+This project was designed with a **business lens** — not only to demonstrate technical capability, but to show how structured data design enables *actionable insight*.  
+The goal was to build a framework that makes it easy to pull meaningful conclusions from **sales analysis**, **forecast performance**, and **data quality validation** — all within a scalable, maintainable environment.  
 
-I used the [Walmart retail, M5 Forecasting - Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data) dataset for this, which is freely available online for anyone to download.
+Alongside the technical build, I aimed to answer a few key questions a hiring manager or stakeholder might ask:  
 
-## Objective
-Before starting, I defined clear goals for what I wanted to build and learn:
+- **What business problem does this solve, and why does it matter?**  
+  Many analytics teams struggle with disconnected datasets, inconsistent logic, and slow analysis cycles.  
+  This project simulates how a structured data model can align sales, forecast, and data quality views — turning fragmented reporting into an integrated insight layer.  
 
-1. 
+- **How does the pipeline enable valuable, actionable insights?**  
+  By separating raw, standardised, and curated data (L0 → L2), each layer has a clear function:  
+  - L0 preserves data integrity.  
+  - L1 creates consistency across sources.  
+  - L2 empowers analysts to explore bias, accuracy, and sales trends without touching source logic.  
 
-2. **Data Pipeline**
+- **What business value does this create?**  
+  The result is a unified dataset that supports faster decision-making — for example, identifying underperforming product lines, quantifying forecast bias, or flagging data quality issues before they affect reporting.  
 
-   To design a fully traceable, scalable, and repeatable data pipeline covering all key ETL layers:
-   * **L0: Raw data ingestion** — stored exactly as received to maintain source integrity.
-   * **L1: Data standardisation and reshaping** — cleansing, normalising, and preparing for relational modelling.
-   * **L2: Curated, analysis-ready data** — optimised for reporting, forecasting, and scenario analysis.
-3. **Dashboarding & Analysis**
+- **How does this reflect professional readiness?**  
+  Every step follows practices used in real teams: documented transformations, naming conventions, reusable SQL patterns, and transparent lineage.  
+  It’s designed so another analyst could onboard quickly and trust the process end-to-end.  
 
-    To deliver a Power BI dashboard offering multiple analytical perspectives:
-    * **Executive views:** high-level summaries of **sales and forecast performance**.
-    * **Analyst views:** **root cause analysis, forecast bias evaluation, and data validation.**
-    * **Data quality views:** checks against known “truths” to verify accuracy after transformation (the “red-faced test”).
-    * **Use best practices** (star scheme, one-to-many relationships, surrogate keys, calendar table, visualisation and UX)
-4. **Skills & Tools**
+In short: this project shows how thoughtful data architecture turns raw numbers into a foundation for smarter, quicker business insight.
 
-    To apply a broad technical toolkit, including:
-    * SQL
-      * CTE, SELECT, FROM, JOIN (INNER, LEFT, RIGHT, FULL), CROSS JOIN, UNION, UNION ALL, CASE WHEN, GROUP BY, ORDER BY, HAVING, DISTINCT, WHERE, BETWEEN, IN, LIKE, ISNULL, COALESCE, EXTRACT, DATEADD, DATEDIFF, MAKE_DATE, CAST, ROUND, PERCENTILE_CONT, ROW_NUMBER, WINDOW FUNCTIONS (PARTITION BY, ORDER BY), CREATE OR REPLACE TABLE, INSERT INTO, ALTER TABLE, DROP TABLE, JOINED ALIASES, SUBQUERIES, AGGREGATE FUNCTIONS (SUM, AVG, COUNT, MIN, MAX), TEMP TABLES, VIEW CREATION, UNPIVOT / PIVOT, CASE LOGIC, SELF JOINS, and others
-    * Python
-      * pandas, numpy, duckdb, os, pathlib, pyarrow, fastparquet, jupyter
-    * Alteryx
-    * Power BI
-      * Service, DAX, M code
-    * Excel
-    * Statistical Analysis
-5. Guiding Principles
-    * Keep it documented, traceable, and repeatable
-    * Design it to be scalable and professionally structured
-    * Project manage independently from start to finish
-    * Above all — enjoy the process
+I used the publicly available **[Walmart M5 Forecasting – Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data)** dataset, chosen for its realistic retail structure and multi-hierarchy forecasting challenges.  
 
-**Please use the navigation on the right to explore further pages**
+---
 
-People often ask why I built it this way when it looks more complex than necessary.
+## ⚙️ Data Pipeline  
 
-The reason is scalability. Once new data sources or logic get added, a layered setup (raw → standardised → curated) makes everything easier to maintain, trace, and expand.
-Each layer has a clear purpose, so changes don’t break the whole model, and anyone can follow the flow from raw data to the final dashboard.
+A fully traceable and repeatable ETL structure designed for scale.  
+
+| Layer | Purpose | Key Features |
+|--------|----------|--------------|
+| **L0: Raw Data Ingestion** | Store unaltered source data to preserve lineage | DuckDB / Parquet architecture |
+| **L1: Standardisation & Reshaping** | Clean, normalise, and model for consistency | Joins, transformations, and type harmonisation |
+| **L2: Curated Data** | Optimised for reporting and scenario analysis | Calculated fields, MAPE/Bias logic, and business metrics |
+
+Each layer has a defined role, making the model resilient to change — new data or rules can be added without disrupting upstream logic.  
+
+---
+
+## 📊 Dashboarding & Analysis  
+
+Developed a **Power BI dashboard** offering layered insights for different user groups:  
+
+- **Executive Views:** high-level summaries of sales and forecast accuracy  
+- **Analyst Views:** root-cause analysis, bias tracking, and validation logic  
+- **Data Quality Views:** checks against “known truths” — the *red-faced test*  
+
+All visuals were built following **Power BI best practices**:  
+- Star schema modelling  
+- One-to-many relationships  
+- Surrogate keys  
+- Calendar table for time intelligence  
+- Clean UX, consistent formatting, and transparent logic  
+
+---
+
+## 🧠 Skills & Tools  
+
+**SQL** – CTEs, JOINs, UNPIVOT, window functions, temp tables, views, aggregates, CASE logic, etc.  
+**Python** – pandas, numpy, duckdb, pyarrow, fastparquet, pathlib  
+**Power BI** – DAX, M-code, service integration  
+**Alteryx**, **Excel**, **Statistical Analysis**
+
+---
+
+## ⚖️ Guiding Principles  
+
+- Keep everything **documented, traceable, and repeatable**  
+- Design for **scale and professional structure**  
+- Manage independently end-to-end  
+- And most importantly — **enjoy the process**
+
+---
+
+## 💬 Why Build It This Way?  
+
+People sometimes ask why I went for a layered setup when it looks more complex than necessary.  
+The answer is **scalability and maintainability**.  
+
+As dashboards evolve and new data sources get added, layered architecture keeps everything transparent —  
+changes in logic don’t break the whole model, and anyone can follow the flow from raw data to final insight.  
+
+---
+
+## 🧭 Navigation  
+
+Use the sidebar to explore detailed pages:  
+-
+
+---
+
+*Last updated: October 2025*  
 
 # Power BI Reporting
 ## [Interactive Dashboard on Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiOGNiYzk1MDItMWUwMS00MDhkLWIzOWItNzE0ZDNmNjkzZDZkIiwidCI6IjczYTViZmNkLTE5OGMtNGE3MS05NjhiLWJiYTY5NGI1ZGM5ZSJ9)
