@@ -3,27 +3,29 @@
 
 [Power BI](https://app.powerbi.com/view?r=eyJrIjoiOGNiYzk1MDItMWUwMS00MDhkLWIzOWItNzE0ZDNmNjkzZDZkIiwidCI6IjczYTViZmNkLTE5OGMtNGE3MS05NjhiLWJiYTY5NGI1ZGM5ZSJ9)
 
-This project is a personal initiative, where I wanted to test my end-to-end capabilities across **data analytics, engineering, and visualization**. It not only about technical execution, but also documentation, project management, and professional standards.
+This project is a personal initiative, where I wanted to test my end-to-end capabilities across **data analytics, engineering, and visualisation**. It not only about technical execution, but also documentation, project management, and professional standards.
 
 I used the [Walmart retail, M5 Forecasting - Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data) dataset for this, which is freely available online for anyone to download.
 
 ## Objective
 Before starting, I defined clear goals for what I wanted to build and learn:
 
-1. **Data Pipeline**
+1. 
+
+2. **Data Pipeline**
 
    To design a fully traceable, scalable, and repeatable data pipeline covering all key ETL layers:
    * **L0: Raw data ingestion** — stored exactly as received to maintain source integrity.
    * **L1: Data standardisation and reshaping** — cleansing, normalising, and preparing for relational modelling.
    * **L2: Curated, analysis-ready data** — optimised for reporting, forecasting, and scenario analysis.
-2. **Dashboarding & Analysis**
+3. **Dashboarding & Analysis**
 
     To deliver a Power BI dashboard offering multiple analytical perspectives:
     * **Executive views:** high-level summaries of **sales and forecast performance**.
     * **Analyst views:** **root cause analysis, forecast bias evaluation, and data validation.**
     * **Data quality views:** checks against known “truths” to verify accuracy after transformation (the “red-faced test”).
     * **Use best practices** (star scheme, one-to-many relationships, surrogate keys, calendar table, visualisation and UX)
-3. **Skills & Tools**
+4. **Skills & Tools**
 
     To apply a broad technical toolkit, including:
     * SQL
@@ -35,7 +37,7 @@ Before starting, I defined clear goals for what I wanted to build and learn:
       * Service, DAX, M code
     * Excel
     * Statistical Analysis
-4. Guiding Principles
+5. Guiding Principles
     * Keep it documented, traceable, and repeatable
     * Design it to be scalable and professionally structured
     * Project manage independently from start to finish
