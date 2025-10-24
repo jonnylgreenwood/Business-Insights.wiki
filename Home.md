@@ -124,3 +124,14 @@ Sales granularity (date_key, store_key, item_key)
 ### e2e DQ Checks
 ![e2e DQ Checks](https://raw.githubusercontent.com/jonnylgreenwood/Forecast-Accuracy-Analysis/refs/heads/main/Power%20Bi/Screenshot%202025-10-22%20at%2020.48.01.png)
 * Data technician view - Does the data ingested match the data outgested(?). The comparison is truth_value = actual_value, by test, column, table and location. NOTE: FAILs are left in for demo purposes.
+### Model View
+![Model View](https://raw.githubusercontent.com/jonnylgreenwood/Business-Insights/refs/heads/main/Power%20Bi/Screenshot%202025-10-24%20at%2012.03.59.png)
+* Star schema / fact & dimension tables (dq results not linked to data model)
+* Measures are in a dedicated measure table and grouped into folders
+* Hierarchies added
+* Helper columns hidden
+### Desktop View
+![Desktop View](https://raw.githubusercontent.com/jonnylgreenwood/Business-Insights/refs/heads/main/Power%20Bi/Screenshot%202025-10-24%20at%2012.04.15.png)
+* Clear, consistent, and intuitive dashboards - key takeaways for an exec style view
+* Minimal visuals, laid out clearly
+* DAX expression - time intelligence functions, optimised (Eg divide function)
