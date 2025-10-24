@@ -1,3 +1,5 @@
+[Get in touch here](https://linktr.ee/greenwoodanalytics)
+
 # Welcome to the Business Insights Wiki
 
 ## 🎯 Objectives  
