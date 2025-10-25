@@ -71,7 +71,7 @@ Tables are written as Parquet files and split automatically to handle Power BI m
 | `SQL/06_L2_to_pbi/033_split_parquet.py`    | Splits Parquet files into manageable chunks. | `python SQL/06_L2_to_pbi/033_split_parquet.py`    |
 | `SQL/06_L2_to_pbi/034_profile_parquets.py` | Profiles and validates Parquet outputs.      | `python SQL/06_L2_to_pbi/034_profile_parquets.py` |
 
-### [98_dq_checks](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/98_dq_checks)
+## [98_dq_checks](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/98_dq_checks)
 
 Validation layer ensuring no data integrity issues are introduced throughout the process.
 
