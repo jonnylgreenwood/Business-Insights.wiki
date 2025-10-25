@@ -1,6 +1,6 @@
 This page outlines the full process used to build and maintain the **Business Insights** analytics pipeline
 
-### 🏗️ [01_Setup_Database](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/01_Setup_Database)
+## [01_Setup_Database](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/01_Setup_Database)
 
 Create base databases (L0 → L2). L0 is populated with raw data exactly as received.
 
@@ -10,7 +10,7 @@ Create base databases (L0 → L2). L0 is populated with raw data exactly as rece
 | `SQL/01_Setup_Database/002_create_L1_db.py` | Creates the L1 database for standardised data.               | `python SQL/01_Setup_Database/002_create_L1_db.py` |
 | `SQL/01_Setup_Database/003_create_L2_db.py` | Creates the L2 database for curated and analysis-ready data. | `python SQL/01_Setup_Database/003_create_L2_db.py` |
 
-### 🧹 [02_L1](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/02_L1)
+## [02_L1](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/02_L1)
 
 Pull data from L0 to L1.
 Focus on cleaning, normalising, and modelling data for consistency and relational structure.
@@ -21,7 +21,7 @@ Focus on cleaning, normalising, and modelling data for consistency and relationa
 | `SQL/02_L1/02_L1_keys.sql`               | Generates surrogate keys and relationships.                      | `duckdb -f SQL/02_L1/02_L1_keys.sql`               |
 | `SQL/02_L1/03_L1_remove_keyed_cols.sql`  | Removes redundant columns post-relationship creation.            | `duckdb -f SQL/02_L1/03_L1_remove_keyed_cols.sql`  |
 
-### 🧮 [04_L2](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/04_L2)
+## [04_L2](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/04_L2)
 
 Pulls data from L1 to L2, adding business logic and analytical enrichments such as forecasting scaffolds and date periods.
 
@@ -35,21 +35,21 @@ Pulls data from L1 to L2, adding business logic and analytical enrichments such 
 | `SQL/04_L2/05_generate_date_periods.sql`         | Creates rolling date windows for trend analysis. | `duckdb -f SQL/04_L2/05_generate_date_periods.sql`         |
 | `SQL/04_L2/06_generate_calendar_events.sql`      | Adds contextual events for correlation testing.  | `duckdb -f SQL/04_L2/06_generate_calendar_events.sql`      |
 
-### 🔮 [05_Enrichment](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/05_Enrichment)
+## [05_Enrichment](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/05_Enrichment)
 
 Additional processing for forecasts, profiling, and KPI computation.
 
-Forecasts
+### Forecasts
 | File                                              | Description                                                           | Run Command                                              |
 | ------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------- |
 | `SQL/05_Enrichment/Forecasts/01_get_forecasts.py` | Generates forecast data and appends results to the L2 extended table. | `python SQL/05_Enrichment/Forecasts/01_get_forecasts.py` |
 
-Profiling
+### Profiling
 | File                                                  | Description                                                                       | Run Command                                                  |
 | ----------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `SQL/05_Enrichment/Profiling/01_database_profiles.py` | Creates database profiling summaries, published to the GitHub wiki for reference. | `python SQL/05_Enrichment/Profiling/01_database_profiles.py` |
 
-KPIs
+### KPIs
 | File                                                  | Description                                    | Run Command                                                     |
 | ----------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------- |
 | `SQL/05_Enrichment/KPIs/kpi_cat_summary.sql`          | Category-level summary statistics.             | `duckdb -f SQL/05_Enrichment/KPIs/kpi_cat_summary.sql`          |
@@ -60,7 +60,7 @@ KPIs
 | `SQL/05_Enrichment/KPIs/kpi_store_coverage.sql`       | Coverage and completeness by store.            | `duckdb -f SQL/05_Enrichment/KPIs/kpi_store_coverage.sql`       |
 
 
-## 📦 [06_L2_to_pbi](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/06_L2_to_pbi)
+## [06_L2_to_pbi](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/06_L2_to_pbi)
 
 Prepare and export datasets for Power BI consumption.
 Tables are written as Parquet files and split automatically to handle Power BI memory constraints.
@@ -71,7 +71,7 @@ Tables are written as Parquet files and split automatically to handle Power BI m
 | `SQL/06_L2_to_pbi/033_split_parquet.py`    | Splits Parquet files into manageable chunks. | `python SQL/06_L2_to_pbi/033_split_parquet.py`    |
 | `SQL/06_L2_to_pbi/034_profile_parquets.py` | Profiles and validates Parquet outputs.      | `python SQL/06_L2_to_pbi/034_profile_parquets.py` |
 
-### ✅ [98_dq_checks](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/98_dq_checks)
+### [98_dq_checks](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/98_dq_checks)
 
 Validation layer ensuring no data integrity issues are introduced throughout the process.
 
