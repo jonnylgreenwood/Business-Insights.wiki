@@ -3,6 +3,7 @@ This page outlines the full process used to build and maintain the **Business In
 ### 🏗️ [01_Setup_Database](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/01_Setup_Database)
 
 Create base databases (L0 → L2). L0 is populated with raw data exactly as received.
+
 | File                                        | Description                                                  | Run Command                                        |
 | ------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------- |
 | `SQL/01_Setup_Database/001_create_L0_db.py` | Creates the L0 (raw) database and imports all source files.  | `python SQL/01_Setup_Database/001_create_L0_db.py` |
@@ -13,6 +14,7 @@ Create base databases (L0 → L2). L0 is populated with raw data exactly as rece
 
 Pull data from L0 to L1.
 Focus on cleaning, normalising, and modelling data for consistency and relational structure.
+
 | File                                     | Description                                                      | Run Command                                        |
 | ---------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------- |
 | `SQL/02_L1/01_L1_from_L0_ingest_std.sql` | Ingests raw L0 data into L1 and applies initial standardisation. | `duckdb -f SQL/02_L1/01_L1_from_L0_ingest_std.sql` |
@@ -22,6 +24,7 @@ Focus on cleaning, normalising, and modelling data for consistency and relationa
 ### 🧮 [04_L2](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/04_L2)
 
 Pulls data from L1 to L2, adding business logic and analytical enrichments such as forecasting scaffolds and date periods.
+
 
 | File                                             | Description                                      | Run Command                                                |
 | ------------------------------------------------ | ------------------------------------------------ | ---------------------------------------------------------- |
@@ -33,6 +36,7 @@ Pulls data from L1 to L2, adding business logic and analytical enrichments such 
 | `SQL/04_L2/06_generate_calendar_events.sql`      | Adds contextual events for correlation testing.  | `duckdb -f SQL/04_L2/06_generate_calendar_events.sql`      |
 
 ### 🔮 [05_Enrichment](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/05_Enrichment)
+
 Additional processing for forecasts, profiling, and KPI computation.
 
 Forecasts
@@ -67,7 +71,10 @@ Tables are written as Parquet files and split automatically to handle Power BI m
 | `SQL/06_L2_to_pbi/033_split_parquet.py`    | Splits Parquet files into manageable chunks. | `python SQL/06_L2_to_pbi/033_split_parquet.py`    |
 | `SQL/06_L2_to_pbi/034_profile_parquets.py` | Profiles and validates Parquet outputs.      | `python SQL/06_L2_to_pbi/034_profile_parquets.py` |
 
-### ✅ [98_dq_checks](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/98_dq_checks)Validation layer ensuring no data integrity issues are introduced throughout the process.
+### ✅ [98_dq_checks](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/98_dq_checks)
+
+Validation layer ensuring no data integrity issues are introduced throughout the process.
+
 | File                                      | Description                                                     | Run Command                                      |
 | ----------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------ |
 | `SQL/98_dq_checks/001_raw_data_truths.py` | Validates original L0 data matches expected formats and counts. | `python SQL/98_dq_checks/001_raw_data_truths.py` |
