@@ -1,6 +1,6 @@
 This page outlines the full process used to build and maintain the **Business Insights** analytics pipeline
 
-🏗️ 01 – Setup Database
+### 🏗️ [01_Setup_Database](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/01_Setup_Database)
 
 Create base databases (L0 → L2). L0 is populated with raw data exactly as received.
 | File                                        | Description                                                  | Run Command                                        |
@@ -9,7 +9,7 @@ Create base databases (L0 → L2). L0 is populated with raw data exactly as rece
 | `SQL/01_Setup_Database/002_create_L1_db.py` | Creates the L1 database for standardised data.               | `python SQL/01_Setup_Database/002_create_L1_db.py` |
 | `SQL/01_Setup_Database/003_create_L2_db.py` | Creates the L2 database for curated and analysis-ready data. | `python SQL/01_Setup_Database/003_create_L2_db.py` |
 
-🧹 02 – L1 Transformation
+### 🧹 [02_L1](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/02_L1)
 
 Pull data from L0 to L1.
 Focus on cleaning, normalising, and modelling data for consistency and relational structure.
@@ -19,7 +19,7 @@ Focus on cleaning, normalising, and modelling data for consistency and relationa
 | `SQL/02_L1/02_L1_keys.sql`               | Generates surrogate keys and relationships.                      | `duckdb -f SQL/02_L1/02_L1_keys.sql`               |
 | `SQL/02_L1/03_L1_remove_keyed_cols.sql`  | Removes redundant columns post-relationship creation.            | `duckdb -f SQL/02_L1/03_L1_remove_keyed_cols.sql`  |
 
-🧮 04 – L2 Curation
+### 🧮 [04_L2](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/04_L2)
 
 Pulls data from L1 to L2, adding business logic and analytical enrichments such as forecasting scaffolds and date periods.
 
@@ -32,7 +32,7 @@ Pulls data from L1 to L2, adding business logic and analytical enrichments such 
 | `SQL/04_L2/05_generate_date_periods.sql`         | Creates rolling date windows for trend analysis. | `duckdb -f SQL/04_L2/05_generate_date_periods.sql`         |
 | `SQL/04_L2/06_generate_calendar_events.sql`      | Adds contextual events for correlation testing.  | `duckdb -f SQL/04_L2/06_generate_calendar_events.sql`      |
 
-🔮 05 – Enrichment
+### 🔮 [05_Enrichment](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/05_Enrichment)
 Additional processing for forecasts, profiling, and KPI computation.
 
 Forecasts
@@ -56,18 +56,18 @@ KPIs
 | `SQL/05_Enrichment/KPIs/kpi_store_coverage.sql`       | Coverage and completeness by store.            | `duckdb -f SQL/05_Enrichment/KPIs/kpi_store_coverage.sql`       |
 
 
-📦 06 – Export to Power BI
+## 📦 [06_L2_to_pbi](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/06_L2_to_pbi)
 
 Prepare and export datasets for Power BI consumption.
 Tables are written as Parquet files and split automatically to handle Power BI memory constraints.
+
 | File                                       | Description                                  | Run Command                                       |
 | ------------------------------------------ | -------------------------------------------- | ------------------------------------------------- |
 | `SQL/06_L2_to_pbi/032_Prep_for_pbi.sql`    | Cleans and flattens curated data for export. | `duckdb -f SQL/06_L2_to_pbi/032_Prep_for_pbi.sql` |
 | `SQL/06_L2_to_pbi/033_split_parquet.py`    | Splits Parquet files into manageable chunks. | `python SQL/06_L2_to_pbi/033_split_parquet.py`    |
 | `SQL/06_L2_to_pbi/034_profile_parquets.py` | Profiles and validates Parquet outputs.      | `python SQL/06_L2_to_pbi/034_profile_parquets.py` |
 
-✅ 98 – Data Quality Checks
-Validation layer ensuring no data integrity issues are introduced throughout the process.
+### ✅ [98_dq_checks](https://github.com/jonnylgreenwood/Business-Insights/tree/main/SQL/98_dq_checks)Validation layer ensuring no data integrity issues are introduced throughout the process.
 | File                                      | Description                                                     | Run Command                                      |
 | ----------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------ |
 | `SQL/98_dq_checks/001_raw_data_truths.py` | Validates original L0 data matches expected formats and counts. | `python SQL/98_dq_checks/001_raw_data_truths.py` |
